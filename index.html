@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Offline, zoomable exploration of two entire extensions of the shortcut Collatz map.">
+<title>Collatz in the complex plane</title>
+<style>
+:root{color-scheme:dark;--bg:#090e18;--panel:#111a29;--panel2:#182336;--line:#2b3950;--ink:#edf2fc;--muted:#acb9cf;--green:#69e0bd;--cyan:#6bc9ff;--purple:#ba9aff;--orange:#ffba73;--focus:#fbd38a}
+[hidden]{display:none!important}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button,select,input{color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:8px}button{padding:8px 12px;cursor:pointer;transition:background .15s,border-color .15s}button:hover{background:#263650;border-color:#586d90}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--focus);outline-offset:3px}button.primary{background:#224d49;border-color:#407c70}select{width:100%;padding:9px 8px}input[type=number]{min-width:0;width:100%;padding:8px}input[type=range]{width:100%;accent-color:var(--green)}input[type=checkbox]{accent-color:var(--green)}a{color:var(--cyan)}h1,h2,h3,p{margin:0}h1{font-size:clamp(23px,2.5vw,34px);letter-spacing:-.7px;line-height:1.2}h2{font-size:13px;letter-spacing:.11em;text-transform:uppercase;color:#c1cde0}h3{font-size:14px}label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}.muted{color:var(--muted)}.small{font-size:12px}.shell{max-width:1780px;margin:0 auto;padding:24px 26px 30px}header{display:flex;align-items:center;justify-content:space-between;gap:22px;margin-bottom:22px}.eyebrow{color:var(--green);font-size:11px;text-transform:uppercase;letter-spacing:.17em;margin-bottom:7px}.subtitle{color:var(--muted);margin-top:9px;font-size:14px}.offline{flex-shrink:0;border:1px solid #31584e;background:#102922;color:#9fead0;border-radius:20px;padding:6px 12px;font-size:12px}.offline:before{content:"";display:inline-block;width:6px;height:6px;background:#6be6b5;border-radius:50%;margin-right:8px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}.stage{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:#080d16;min-width:0}.stage-toolbar{display:flex;gap:8px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}.stage-toolbar .name{font-size:13px;color:#c1cde0;margin-right:auto}.stage-toolbar button{padding:5px 10px}.viewport{position:relative;height:clamp(380px,64vh,820px);overflow:hidden;touch-action:none;cursor:crosshair;background:#0c1220}.viewport.dragging{cursor:grabbing}.viewport canvas{position:absolute;width:100%;height:100%;left:0;top:0}.viewport #overlay{pointer-events:none}.hint{position:absolute;left:14px;bottom:13px;pointer-events:none;color:#d2dbed;background:#080e19cc;border:1px solid #34405699;padding:6px 10px;border-radius:7px;font-size:11px;backdrop-filter:blur(6px)}.progress{height:3px;background:#162439}.progress>div{height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--cyan));transition:width .12s}.status{min-height:41px;display:flex;align-items:center;gap:10px;padding:8px 13px;background:var(--panel);font-size:12px;color:var(--muted)}.status #render-status{margin-right:auto}.status .dot{width:6px;height:6px;background:#7b8ba5;border-radius:50%}.status.busy .dot{background:var(--green)}.coordinates{display:flex;gap:12px;flex-wrap:wrap;color:#93a6c2;font-size:11px;padding:9px 14px;border-top:1px solid #253146}.below{margin-top:13px;display:flex;gap:9px;flex-wrap:wrap}.legend{display:flex;align-items:center;gap:7px;color:#c0cce0;font-size:11px;border:1px solid #293750;border-radius:20px;padding:5px 10px}.swatch{display:inline-block;width:9px;height:9px;border-radius:50%}.legend-note{color:var(--muted);font-size:12px;margin-top:12px;max-width:950px}.sidebar{display:flex;flex-direction:column;gap:13px}.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:17px}.card h2{margin-bottom:14px}.field{margin-top:13px}.field:first-child{margin-top:0}.field-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.field-head output{color:#e8eef9;font:12px ui-monospace,monospace}.row{display:flex;gap:9px;align-items:center}.row>*{flex:1;min-width:0}.formula{font-family:Georgia,"Times New Roman",serif;font-size:16px;line-height:1.8;padding:12px 0 5px;color:#dfe8fa}.formula .second{font-size:13px;display:block}.check{display:flex;align-items:center;gap:7px;margin:0;color:var(--muted);font-size:12px}.check input{margin:0}.presets{display:grid;grid-template-columns:1fr 1fr;gap:7px}.presets button{font-size:12px;padding:7px 6px}.tiny-buttons{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}.tiny-buttons button{font-size:11px;padding:4px 7px}.orbit-result{font-size:12px;padding:10px 0 6px;color:#bfcee6;min-height:39px}.orbit-result strong{color:var(--green)}.orbit-table-wrap{overflow:auto;max-height:205px;border:1px solid #2a374c;border-radius:7px}.orbit-table{width:100%;border-collapse:collapse;font:11px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace}.orbit-table th{position:sticky;top:0;background:#1b273a;color:#aebdd6;text-align:right;font-weight:500;padding:3px 7px}.orbit-table td{text-align:right;border-top:1px solid #223045;padding:3px 7px;white-space:nowrap}.orbit-table th:first-child,.orbit-table td:first-child{width:28px;color:#90a3c0}.help{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:18px}.help details{background:#0e1624;border:1px solid var(--line);border-radius:11px;padding:14px 17px}.help summary{cursor:pointer;font-weight:600}.help p,.help ul{margin-top:11px;color:var(--muted);font-size:13px}.help ul{padding-left:20px}.help li+li{margin-top:6px}.help .math{font-family:Georgia,"Times New Roman",serif;color:#e0e8f6}.help a{word-break:break-word}kbd{background:#202d42;border:1px solid #42516a;border-radius:4px;padding:1px 5px;font:11px ui-monospace,monospace;color:#edf2fc}.toast{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);background:#26364f;color:white;border:1px solid #5c7394;box-shadow:0 8px 30px #0009;border-radius:9px;padding:11px 16px;max-width:90vw;z-index:8;display:none;font-size:13px}.footer{margin-top:18px;color:#879bb8;font-size:11px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}.warn{color:#e8bd85}.canvas-help{color:#7e93b2;font-size:11px;margin-top:9px}
+@media(max-width:1050px){.shell{padding:18px}.layout{grid-template-columns:minmax(0,1fr) 290px}.card{padding:14px}.viewport{height:62vh;min-height:360px}.offline{display:none}}
+@media(max-width:760px){.shell{padding:15px 12px}.layout{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:1fr 1fr;align-items:start}.sidebar .orbit-card{grid-column:1/-1}.viewport{height:56vh;min-height:340px}.help{grid-template-columns:1fr;gap:10px}.hint{max-width:90%;font-size:10px}.stage-toolbar .name{flex-basis:100%;margin-bottom:2px}header{margin-bottom:16px}.coordinates{font-size:10px}.subtitle{font-size:12px}.footer{font-size:10px}}
+@media(max-width:470px){.sidebar{grid-template-columns:1fr}.sidebar .orbit-card{grid-column:auto}.viewport{min-height:300px}.stage-toolbar{gap:6px;padding:9px}.stage-toolbar button{font-size:12px}.below{gap:6px}.legend{padding:4px 8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><div><div class="eyebrow">Collatz research · complex dynamics</div><h1>Collatz, in the complex plane</h1><p class="subtitle">Explore how two entire extensions behave beyond the integers.</p></div><div class="offline">Self-contained · works offline</div></header>
+<main class="layout">
+<section aria-label="Complex plane visualization">
+<div class="stage">
+<div class="stage-toolbar"><span class="name" id="map-name">Cosine extension F</span><button id="zoom-in" title="Zoom in (+)" aria-label="Zoom in">＋</button><button id="zoom-out" title="Zoom out (-)" aria-label="Zoom out">−</button><button id="back" title="Previous view" disabled>Undo view</button><button id="reset" title="Reset view (0)">Reset</button><button id="save" disabled>Save PNG</button></div>
+<div class="viewport" id="viewport" tabindex="0" aria-label="Complex plane. Scroll or double-click to zoom, drag to pan, click to inspect an orbit. Keyboard plus and minus zoom, arrow keys pan."><canvas id="fractal"></canvas><canvas id="overlay"></canvas><div class="hint">Scroll / pinch to zoom · drag to pan · click to trace an orbit</div></div>
+<div class="progress"><div id="progress-fill"></div></div>
+<div class="status" id="status-line"><span class="dot"></span><span id="render-status" role="status" aria-live="polite">Preparing the plane…</span><button id="cancel" style="padding:3px 8px;font-size:11px" disabled>Stop</button></div>
+<div class="coordinates mono"><span id="view-center"></span><span id="view-span"></span><span id="pointer-coord">Re → · Im ↑</span></div>
+</div>
+<div class="below" aria-label="Color legend">
+<span class="legend"><i class="swatch" style="background:#69e0bd"></i>Near 0</span><span class="legend"><i class="swatch" style="background:#6bc9ff"></i>Near 1 ↔ 2</span><span class="legend" id="noninteger-legend"><i class="swatch" style="background:#ba9aff"></i>Near noninteger cycle</span><span class="legend" id="negative-legend" hidden><i class="swatch" style="background:#ffba73"></i>Near known negative cycle</span><span class="legend"><i class="swatch" style="background:linear-gradient(135deg,#4671a8,#ee9863)"></i>Large excursion</span><span class="legend"><i class="swatch" style="background:#344157"></i>Unclassified</span>
+</div>
+<p class="legend-note"><strong>Colors describe a finite numerical experiment.</strong> “Near” means <span id="near-count">5</span> successive iterates lie within <span id="near-tolerance">1e-7</span> of the indicated cycle. A large excursion crosses your chosen modulus threshold; it does not prove permanent escape. Unclassified points include those that need more iterations.</p>
+<p class="canvas-help">No network requests, libraries, or installation. Rendering runs only when a view or setting changes.</p>
+</section>
+<aside class="sidebar" aria-label="Explorer controls">
+<section class="card"><h2>Map & rendering</h2>
+<label for="map">Entire extension</label><select id="map"><option value="F">F · Chamberland cosine extension</option><option value="G">G · Critical-integer extension (LSW)</option></select>
+<div class="formula" id="formula">F(z) = z + ¼ − (½z + ¼) cos(πz)</div>
+<p class="muted small" id="map-description">At integers, even n maps to n/2 and odd n to (3n+1)/2. The 1 ↔ 2 return multiplier is ¾.</p>
+<div class="field"><div class="field-head"><label for="iterations">Maximum iterations</label><output id="iterations-value">120</output></div><input id="iterations" type="range" min="30" max="600" step="10" value="120"></div>
+<div class="field row"><div><label for="cutoff">Excursion threshold |z|</label><select id="cutoff"><option value="1000">1,000</option><option value="1000000" selected>1,000,000</option><option value="1000000000">1,000,000,000</option></select></div><div><label for="quality">Pixel detail</label><select id="quality"><option value="0.5">Fast · ½</option><option value="0.8" selected>Balanced</option><option value="1.25">Fine · 1¼</option><option value="1.8">High · 1.8×</option></select></div></div>
+<div class="field"><label for="color-mode">Color style</label><select id="color-mode"><option value="basins">Basins + excursion time</option><option value="time">Time contours</option></select></div>
+<div class="field row"><label class="check"><input id="axes" type="checkbox" checked>Axes</label><label class="check"><input id="show-orbit" type="checkbox" checked>Orbit trace</label><button id="redraw" class="primary">Render</button></div>
+</section>
+<section class="card"><h2>Places to explore</h2><div class="presets"><button data-preset="home">Positive basins</button><button data-preset="boundary">Basin boundary</button><button data-preset="wide">Wide view</button><button data-preset="zero">Zero preimages</button><button data-preset="negative">Negative cycles · G</button><button data-preset="both">Around the origin</button></div><p class="muted small" style="margin-top:10px">“Zero preimages” centers on i·arcosh(2)/π. For F, every 2k ± i·arcosh(2)/π maps exactly to −¼.</p></section>
+<section class="card orbit-card"><h2>Inspect an orbit</h2><div class="row"><div><label for="point-re">Real part</label><input id="point-re" type="number" step="any" value="1"></div><div><label for="point-im">Imaginary part</label><input id="point-im" type="number" step="any" value="0.01"></div></div><div class="tiny-buttons"><button id="trace" class="primary">Trace point</button><button data-point="cycle">1 + 0.01i</button><button data-point="imaginary">i</button><button data-point="exact">2 + iα</button><button id="clear-orbit">Clear</button></div><p id="orbit-result" class="orbit-result" aria-live="polite">Click a point in the plane, or enter a starting value.</p><div class="orbit-table-wrap" id="orbit-table-wrap" hidden><table class="orbit-table"><thead><tr><th>k</th><th>Re zₖ</th><th>Im zₖ</th></tr></thead><tbody id="orbit-rows"></tbody></table></div></section>
+</aside>
+</main>
+<section class="help" aria-label="Explanations and sources">
+<details><summary>What the picture does—and does not—show</summary><p>The green, blue, and purple regions are numerical evidence of attraction. The darker contour bands indicate slower detection. Orange-blue excursion bands color the first iteration at which |z| exceeds the selected threshold. Gray points exhausted the iteration budget or hit a floating-point limit.</p><p>There is no universal escape radius here: for example, arbitrarily large powers of 2 return to 1 ↔ 2, and the nonreal points 2k ± iα above converge to 0 under F. Nor is the black or gray part automatically the Julia set. Finite sampling and finite time can conceal thin regions and long transients.</p><p>JavaScript uses double precision. Deep zooms and rapidly growing orbits eventually lose accuracy. The explorer stops before evaluating trigonometric terms at |Im z| &gt; 100 or |Re z| &gt; 10<sup>12</sup>; these are numerical limits, not mathematical conclusions. Tiny color changes after increasing detail or iterations are expected near boundaries.</p><p>The real noninteger cycle for F is approximately 1.1925319070466402 ↔ 2.1386563355167056. For G the displayed negative attractors are −1, the 3-cycle through −5, and the 11-cycle through −17. These lists are not claimed to exhaust all attractors.</p></details>
+<details><summary>Maps, research context, and controls</summary><p class="math">F(z) = z + ¼ − (½z + ¼) cos(πz)<br>G(z) = F(z) + (½ − cos(πz)) sin(πz) / π</p><p>Both maps agree with the shortcut Collatz map on integers. F′(n) is ½ or 3/2 according to parity. G′(n)=0 at every integer. Their complex dynamics differ even though their integer trajectories agree.</p><p>Sources: <a href="https://chamberland.math.grinnell.edu/papers/3x_1996.pdf" target="_blank" rel="noopener noreferrer">Chamberland (1996)</a>; <a href="https://doi.org/10.1080/10586458.1999.10504402" target="_blank" rel="noopener noreferrer">Letherman–Schleicher–Wood (1999)</a>; <a href="https://www.math.stonybrook.edu/~bishop/classes/math627.S13/DynamicsEntireOverview.pdf" target="_blank" rel="noopener noreferrer">Schleicher, Question 8.12 and Remark 8.13 (2010)</a>. These links require a connection; the explorer itself does not.</p><ul><li>Scroll or pinch to zoom around your pointer. Double-click zooms in; Shift-click zooms out.</li><li>Drag to pan. A single click traces that point. The trace draws up to the first 40 steps in the visible plane.</li><li><kbd>+</kbd> / <kbd>−</kbd> zoom, arrow keys pan, <kbd>0</kbd> resets, and <kbd>Esc</kbd> stops a render. Keyboard shortcuts apply outside text fields.</li><li>Undo view restores the previous viewport. Save PNG exports the current picture with its map and view coordinates.</li><li>The URL fragment records the view and settings, so a local bookmark can reopen them.</li></ul></details>
+</section>
+<footer class="footer"><span>Collatz research · 8 December 2026 · F and G use the shortcut convention</span><span id="engine-note">Local computation · double precision · no telemetry</span></footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+"use strict";
+// ── EDIT HERE: experiment settings ──────────────────────────────────────
+// No build step: edit this object, save the file, and reload the browser.
+// A URL fragment overrides the initial view/render settings; remove it
+// when you want to see newly edited defaults. The numerical settings below
+// are copied to the worker, so the picture and orbit inspector stay in sync.
+const EXPLORER_CONFIG = {
+ defaultView: {cx:1.45, cy:0, span:4.5},
+ rendering: {iterations:120, minIterations:30, maxIterations:600, cutoff:1e6, quality:.8, colorMode:"basins"},
+ zoom: {minSpan:1e-10, maxSpan:1e7, relativePrecisionFloor:1e-13},
+ numerics: {
+  nearTolerance:1e-7,
+  nearSamples:5,
+  maxImaginaryArgument:100,
+  maxRealArgument:1e12,
+  nonintegerCycle:[1.1925319070466402,2.1386563355167056],
+  negativeCyclePoints:[-1,-5,-7,-10,-17,-25,-37,-55,-82,-41,-61,-91,-136,-68,-34],
+  basinColors:[[0,0,0],[105,224,189],[107,201,255],[186,154,255],[255,186,115]]
+ },
+ presets: {
+  boundary:{cx:1.31,cy:.11,span:1.02},
+  wide:{cx:.3,cy:0,span:15},
+  zero:{cx:0,cy:Math.acosh(2)/Math.PI,span:2.4},
+  negative:{cx:-5.5,cy:0,span:19,map:"G"},
+  both:{cx:0,cy:0,span:5}
+ }
+};
+// To change a map itself, edit step(x,y,map) below. To add attractors,
+// edit near(x,y,map) and the corresponding labels/legend. The color()
+// function is the place to experiment with excursion bands and shading.
+
+// The numerical kernel is shared verbatim by the worker and the orbit inspector.
+// Keep this function self-contained. Add numerical parameters to the config
+// above and read them through cfg, so edits also reach the worker renderer.
+function createKernel(cfg){
+ const PI=Math.PI, EPS2=cfg.nearTolerance**2;
+ const neg=cfg.negativeCyclePoints;
+ function step(x,y,map){
+  if(y===0&&Number.isSafeInteger(x)) return x%2===0?[x/2,0]:[(3*x+1)/2,0];
+  const n=Math.round(x),r=x-n,sign=Math.abs(n%2)===1?-1:1;
+  const c=sign*Math.cos(PI*r),s=sign*Math.sin(PI*r),ch=Math.cosh(PI*y),sh=Math.sinh(PI*y);
+  const cr=c*ch,ci=-s*sh,a=x/2+.25,b=y/2;
+  let u=x+.25-a*cr+b*ci,v=y-a*ci-b*cr;
+  if(map==="G") {const sr=s*ch,si=c*sh;u+=((.5-cr)*sr+ci*si)/PI;v+=((.5-cr)*si-ci*sr)/PI;}
+  return [u,v];
+ }
+ function near(x,y,map){
+  if(y*y>EPS2)return 0;
+  if(x*x+y*y<EPS2)return 1;
+  if(Math.min((x-1)**2,(x-2)**2)+y*y<EPS2)return 2;
+  if(map==="F"&&Math.min((x-cfg.nonintegerCycle[0])**2,(x-cfg.nonintegerCycle[1])**2)+y*y<EPS2)return 3;
+  if(map==="G")for(const a of neg)if((x-a)**2+y*y<EPS2)return 4;
+  return 0;
+ }
+ // kind: 0 budget, 1 zero, 2 positive integer cycle, 3 noninteger cycle,
+ // 4 known negative cycles, 5 threshold excursion, 6 numeric limit.
+ function orbit(x,y,o,trace){
+  let last=0,run=0;const path=trace?[]:null;
+  for(let k=0;k<=o.iterations;k++){
+   if(trace)path.push([x,y]);
+   if(!Number.isFinite(x)||!Number.isFinite(y))return {kind:6,k,path,x,y};
+   if(x*x+y*y>o.cutoff*o.cutoff)return {kind:5,k,path,x,y};
+   if(Math.abs(y)>cfg.maxImaginaryArgument||Math.abs(x)>cfg.maxRealArgument)return {kind:6,k,path,x,y};
+   const a=near(x,y,o.map);run=a&&a===last?run+1:(a?1:0);last=a;
+   if(run>=cfg.nearSamples)return {kind:a,k,path,x,y};
+   if(k===o.iterations)return {kind:0,k,path,x,y};
+   [x,y]=step(x,y,o.map);
+  }
+ }
+ function color(result,o){
+  const k=result.k,kind=result.kind;
+  if(kind===0)return [14,21,35];
+  if(kind===6)return [72,77,91];
+  if(kind===5){
+   const t=(.09*k+.018*Math.log1p(Math.hypot(result.x,result.y)))%1;
+   const band=.7+.3*Math.cos(k*1.8);
+   return [Math.round((66+172*t)*band),Math.round((104+67*Math.sin(PI*t))*band),Math.round((171-76*t)*band)];
+  }
+  const base=cfg.basinColors[kind];
+  const shade=o.colorMode==="time"?.3+.7*(.5+.5*Math.cos(k*.49)):.5+.5*Math.exp(-k/75);
+  return base.map(c=>Math.round(c*shade));
+ }
+ function tile(p,start,count){
+  const bytes=new Uint8ClampedArray(p.width*count*4), dy=p.span/p.width;
+  for(let j=0;j<count;j++){
+   const y=p.cy+(p.height/2-(start+j+.5))*dy;
+   for(let i=0;i<p.width;i++){
+    const x=p.cx+(i+.5-p.width/2)*dy,r=orbit(x,y,p,false),c=color(r,p),q=(j*p.width+i)*4;
+    bytes[q]=c[0];bytes[q+1]=c[1];bytes[q+2]=c[2];bytes[q+3]=255;
+   }
+  }return bytes;
+ }
+ return {step,orbit,tile};
+}
+(()=>{
+ const $=id=>document.getElementById(id), kernel=createKernel(EXPLORER_CONFIG.numerics);
+ const canvas=$("fractal"), overlay=$("overlay"), vp=$("viewport"), ctx=canvas.getContext("2d",{alpha:false}), ox=overlay.getContext("2d");
+ let view={...EXPLORER_CONFIG.defaultView},history=[],worker=null,workerURL=null,job=0,renderTimer=null,busy=false,renderedSpec=null,selected=null,orbitData=null,cssW=1,cssH=1,startTime=0,mainThread=false;
+ let pointers=new Map(),gesture=null,toastTimer;
+ const defaults=EXPLORER_CONFIG.defaultView;
+ function settings(){return {map:$("map").value,iterations:+$("iterations").value,cutoff:+$("cutoff").value,colorMode:$("color-mode").value};}
+ function fmt(x,d=7){if(!Number.isFinite(x))return String(x);if(x===0)return "0";if(Math.abs(x)<1e-5||Math.abs(x)>=1e7)return x.toExponential(5);return Number(x.toPrecision(d)).toString();}
+ function toast(s){$("toast").textContent=s;$("toast").style.display="block";clearTimeout(toastTimer);toastTimer=setTimeout(()=>$("toast").style.display="none",3500);}
+ function coords(px,py,v=view){return {x:v.cx+(px-cssW/2)*v.span/cssW,y:v.cy-(py-cssH/2)*v.span/cssW};}
+ function pixel(x,y){return {x:cssW/2+(x-view.cx)*cssW/view.span,y:cssH/2-(y-view.cy)*cssW/view.span};}
+ function point(e){const r=vp.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};}
+ function saveHistory(){history.push({...view,map:$("map").value});if(history.length>60)history.shift();$("back").disabled=false;}
+ function updateReadout(){
+  $("view-center").textContent=`Center ${fmt(view.cx,11)} ${view.cy<0?"−":"+"} ${fmt(Math.abs(view.cy),11)}i`;
+  $("view-span").textContent=`Width ${fmt(view.span,6)} · zoom ${fmt(defaults.span/view.span,5)}×`;
+  $("iterations-value").textContent=$("iterations").value;
+ }
+ function writeHash(){
+  const o=settings(),p=new URLSearchParams({map:o.map,x:view.cx.toPrecision(15),y:view.cy.toPrecision(15),span:view.span.toPrecision(15),steps:o.iterations,cutoff:o.cutoff,style:o.colorMode});
+  try{window.history.replaceState(null,"","#"+p.toString());}catch(e){}
+ }
+ function loadHash(){
+  const p=new URLSearchParams(location.hash.slice(1)),x=+p.get("x"),y=+p.get("y"),s=+p.get("span");
+  if(p.has("x")&&p.has("y")&&p.has("span")&&Number.isFinite(x)&&Number.isFinite(y)&&s>=EXPLORER_CONFIG.zoom.minSpan&&s<=EXPLORER_CONFIG.zoom.maxSpan&&Math.abs(x)<=1e8&&Math.abs(y)<=1e8)view={cx:x,cy:y,span:s};
+  if(["F","G"].includes(p.get("map")))$("map").value=p.get("map");
+  const n=+p.get("steps");if(n>=EXPLORER_CONFIG.rendering.minIterations&&n<=EXPLORER_CONFIG.rendering.maxIterations)$("iterations").value=Math.round(n/10)*10;
+  if(["1000","1000000","1000000000"].includes(p.get("cutoff")))$("cutoff").value=p.get("cutoff");
+  if(["basins","time"].includes(p.get("style")))$("color-mode").value=p.get("style");
+ }
+ function updateMap(){
+  const g=$("map").value==="G";
+  $("map-name").textContent=g?"Critical-integer extension G":"Cosine extension F";
+  $("formula").innerHTML=g?'G(z) = F(z)<span class="second">+ (½ − cos(πz)) sin(πz) / π</span>':'F(z) = z + ¼ − (½z + ¼) cos(πz)';
+  $("map-description").textContent=g?"The added term vanishes at integers and makes G′(n)=0 there. Integer cycles are superattracting.":"At integers, even n maps to n/2 and odd n to (3n+1)/2. The 1 ↔ 2 return multiplier is ¾.";
+  $("noninteger-legend").hidden=g;$("negative-legend").hidden=!g;
+ }
+ function tickStep(){const raw=view.span/7,base=10**Math.floor(Math.log10(raw)),m=raw/base;return (m<1.6?1:m<3.7?2:m<7.5?5:10)*base;}
+ function drawOverlay(){
+  const dpr=Math.min(devicePixelRatio||1,2);overlay.width=Math.round(cssW*dpr);overlay.height=Math.round(cssH*dpr);ox.setTransform(dpr,0,0,dpr,0,0);ox.clearRect(0,0,cssW,cssH);
+  if($("axes").checked){
+   const s=tickStep(),xmin=view.cx-view.span/2,xmax=view.cx+view.span/2,ymax=view.cy+view.span*cssH/cssW/2,ymin=view.cy-view.span*cssH/cssW/2;
+   ox.font="10px ui-monospace,monospace";ox.lineWidth=1;
+   let count=0;
+   for(let x=Math.ceil(xmin/s)*s;x<=xmax&&count++<60;x+=s){const p=pixel(x,0).x;ox.strokeStyle=Math.abs(x)<s*1e-6?"#d8e6ff70":"#c4d8ff16";ox.beginPath();ox.moveTo(p,0);ox.lineTo(p,cssH);ox.stroke();const lab=fmt(Math.abs(x)<s*1e-6?0:x,5);ox.fillStyle="#07101ecc";ox.fillRect(p+3,5,ox.measureText(lab).width+6,15);ox.fillStyle="#d7e2f4";ox.fillText(lab,p+6,16);}
+   count=0;
+   for(let y=Math.ceil(ymin/s)*s;y<=ymax&&count++<60;y+=s){const p=pixel(0,y).y;ox.strokeStyle=Math.abs(y)<s*1e-6?"#d8e6ff70":"#c4d8ff16";ox.beginPath();ox.moveTo(0,p);ox.lineTo(cssW,p);ox.stroke();if(p>27&&p<cssH-38){const lab=fmt(Math.abs(y)<s*1e-6?0:y,5)+"i";ox.fillStyle="#07101ecc";ox.fillRect(4,p-13,ox.measureText(lab).width+7,15);ox.fillStyle="#d7e2f4";ox.fillText(lab,7,p-2);}}
+  }
+  if(selected&&$("show-orbit").checked){
+   if(orbitData&&orbitData.path){ox.save();ox.beginPath();ox.rect(0,0,cssW,cssH);ox.clip();const path=orbitData.path.slice(0,40);ox.strokeStyle="#fff4c08c";ox.lineWidth=1.3;ox.setLineDash([4,4]);ox.beginPath();let connected=false;
+    for(const z of path){const p=pixel(z[0],z[1]);if(!Number.isFinite(p.x)||!Number.isFinite(p.y)||Math.abs(p.x)>1e6||Math.abs(p.y)>1e6){connected=false;continue;}if(connected)ox.lineTo(p.x,p.y);else ox.moveTo(p.x,p.y);connected=true;}ox.stroke();ox.setLineDash([]);
+    for(let j=0;j<path.length;j++){const p=pixel(...path[j]);if(p.x>=0&&p.x<=cssW&&p.y>=0&&p.y<=cssH){ox.fillStyle=j===0?"#ffffff":"#ffe0a5aa";ox.beginPath();ox.arc(p.x,p.y,j===0?4:2.3,0,Math.PI*2);ox.fill();}}ox.restore();
+   }
+   const p=pixel(selected.x,selected.y);if(Math.abs(p.x)<1e5&&Math.abs(p.y)<1e5){ox.strokeStyle="#fff2bb";ox.lineWidth=1.4;ox.beginPath();ox.arc(p.x,p.y,8,0,Math.PI*2);ox.stroke();}
+  }
+ }
+ function resize(){const r=vp.getBoundingClientRect();cssW=r.width;cssH=r.height;drawOverlay();schedule(120);}
+ function stop(message){job++;if(worker){worker.terminate();worker=null;}busy=false;$("cancel").disabled=true;$("save").disabled=!renderedSpec;$("status-line").classList.remove("busy");if(message)$("render-status").textContent=renderedSpec?message:"Stopped before rendering · press Render to update";}
+ function render(){
+  clearTimeout(renderTimer);stop();startTime=performance.now();busy=true;const id=job,o=settings(),q=+$("quality").value;
+  const width=Math.max(100,Math.min(2600,Math.round(cssW*q))),height=Math.max(100,Math.round(width*cssH/cssW));
+  canvas.width=width;canvas.height=height;ctx.fillStyle="#0e1523";ctx.fillRect(0,0,width,height);
+  const p={...view,...o,width,height,numerics:EXPLORER_CONFIG.numerics};renderedSpec={...p};$("save").disabled=true;$("cancel").disabled=false;$("status-line").classList.add("busy");$("progress-fill").style.width="0%";$("render-status").textContent=`Rendering ${width} × ${height}…`;updateReadout();writeHash();drawOverlay();
+  function receive(d){if(id!==job)return;ctx.putImageData(new ImageData(new Uint8ClampedArray(d.bytes),width,d.count),0,d.start);const done=d.start+d.count,pc=Math.round(100*done/height);$("progress-fill").style.width=pc+"%";$("render-status").textContent=`Rendering ${pc}% · ${width} × ${height}`;if(done===height){busy=false;$("cancel").disabled=true;$("save").disabled=false;$("status-line").classList.remove("busy");$("render-status").textContent=`Ready · ${width} × ${height} · ${((performance.now()-startTime)/1000).toFixed(1)} s`;if(worker){worker.terminate();worker=null;}}}
+  function fallback(){mainThread=true;$("engine-note").textContent="Local computation · cooperative main-thread rendering";let start=0;function chunk(){if(id!==job)return;const count=Math.min(5,height-start),bytes=kernel.tile(p,start,count);receive({start,count,bytes:bytes.buffer});start+=count;if(start<height)setTimeout(chunk,0);}setTimeout(chunk,0);}
+  if(!mainThread&&typeof Worker!=="undefined"){
+   try{
+    if(!workerURL){const code='const makeKernel=('+createKernel.toString()+');self.onmessage=e=>{const p=e.data,K=makeKernel(p.numerics);let start=0;function chunk(){const count=Math.min(10,p.height-start),bytes=K.tile(p,start,count);self.postMessage({start,count,bytes:bytes.buffer},[bytes.buffer]);start+=count;if(start<p.height)setTimeout(chunk,0);}chunk();};';workerURL=URL.createObjectURL(new Blob([code],{type:"text/javascript"}));}
+    worker=new Worker(workerURL);worker.onmessage=e=>receive(e.data);worker.onerror=()=>{if(id!==job)return;if(worker)worker.terminate();worker=null;fallback();};worker.postMessage(p);
+   }catch(e){fallback();}
+  }else fallback();
+ }
+ function schedule(delay=70){clearTimeout(renderTimer);if(busy)stop();renderedSpec=null;$("save").disabled=true;$("cancel").disabled=false;ctx.fillStyle="#0e1523";ctx.fillRect(0,0,canvas.width,canvas.height);$("progress-fill").style.width="0%";$("render-status").textContent="Preparing the new view…";updateReadout();drawOverlay();renderTimer=setTimeout(render,delay);}
+ function zoom(factor,px=cssW/2,py=cssH/2,record=true){
+  const anchor=coords(px,py),span=view.span*factor,min=Math.max(EXPLORER_CONFIG.zoom.minSpan,Math.max(Math.abs(view.cx),Math.abs(view.cy))*EXPLORER_CONFIG.zoom.relativePrecisionFloor);
+  if(span<min||span>EXPLORER_CONFIG.zoom.maxSpan){toast(span<min?"Double-precision zoom limit reached at this location.":"Maximum viewing width reached.");return;}
+  if(record)saveHistory();view={cx:anchor.x-(px-cssW/2)*span/cssW,cy:anchor.y+(py-cssH/2)*span/cssW,span};schedule();
+ }
+ function trace(z){
+  if(!Number.isFinite(z.x)||!Number.isFinite(z.y)){toast("Enter finite real and imaginary coordinates.");return;}
+  selected={...z};$("point-re").value=z.x;$("point-im").value=z.y;orbitData=kernel.orbit(z.x,z.y,settings(),true);
+  const labels=["Unclassified within the iteration budget","Near the fixed point 0","Near the cycle 1 ↔ 2","Near the noninteger real two-cycle","Near a known negative cycle","Large-excursion threshold crossed","Numerical evaluation limit reached"];
+  $("orbit-result").textContent=labels[orbitData.kind]+` · step ${orbitData.k}`;
+  const path=orbitData.path,idx=path.length<=22?path.map((_,i)=>i):[...Array.from({length:14},(_,i)=>i),-1,...Array.from({length:5},(_,i)=>path.length-5+i)];
+  $("orbit-rows").replaceChildren();for(const i of idx){const tr=document.createElement("tr");for(const s of i<0?["…","…","…"]:[i,fmt(path[i][0],10),fmt(path[i][1],10)]){const td=document.createElement("td");td.textContent=s;tr.append(td);}$("orbit-rows").append(tr);}$("orbit-table-wrap").hidden=false;drawOverlay();
+ }
+ function retrace(){if(selected)trace(selected);}
+ $("zoom-in").onclick=()=>zoom(.5);$("zoom-out").onclick=()=>zoom(2);
+ $("back").onclick=()=>{if(!history.length)return;const v=history.pop();view={cx:v.cx,cy:v.cy,span:v.span};$("map").value=v.map;updateMap();$("back").disabled=!history.length;retrace();schedule();};
+ $("reset").onclick=()=>{saveHistory();view={...defaults};schedule();};
+ $("cancel").onclick=()=>{clearTimeout(renderTimer);stop("Stopped · partial image retained");};$("redraw").onclick=render;
+ $("map").onchange=()=>{updateMap();retrace();schedule();};$("iterations").oninput=()=>$("iterations-value").textContent=$("iterations").value;
+ for(const id of ["iterations","cutoff","quality","color-mode"])$(id).onchange=()=>{retrace();schedule();};
+ $("axes").onchange=drawOverlay;$("show-orbit").onchange=drawOverlay;
+ $("trace").onclick=()=>trace({x:+$("point-re").value,y:+$("point-im").value});
+ for(const id of ["point-re","point-im"])$(id).onkeydown=e=>{if(e.key==="Enter")$("trace").click();};
+ $("clear-orbit").onclick=()=>{selected=null;orbitData=null;$("orbit-table-wrap").hidden=true;$("orbit-result").textContent="Click a point in the plane, or enter a starting value.";drawOverlay();};
+ document.querySelectorAll("[data-point]").forEach(b=>b.onclick=()=>{const v=b.dataset.point;trace(v==="cycle"?{x:1,y:.01}:v==="imaginary"?{x:0,y:1}:{x:2,y:Math.acosh(2)/Math.PI});});
+ const presets={home:{...defaults},...EXPLORER_CONFIG.presets};
+ document.querySelectorAll("[data-preset]").forEach(b=>b.onclick=()=>{saveHistory();const v=presets[b.dataset.preset];view={cx:v.cx,cy:v.cy,span:v.span};if(v.map)$("map").value=v.map;if(b.dataset.preset==="zero")$("map").value="F";updateMap();retrace();schedule();});
+ let wheelTime=-Infinity;
+ vp.addEventListener("wheel",e=>{e.preventDefault();const p=point(e),now=performance.now();zoom(Math.exp(Math.max(-180,Math.min(180,e.deltaY))*.004),p.x,p.y,now-wheelTime>250);wheelTime=now;},{passive:false});
+ vp.addEventListener("dblclick",e=>{const p=point(e);zoom(e.shiftKey?2:.5,p.x,p.y);});
+ function initPinch(){const a=[...pointers.values()];if(a.length!==2)return;if(gesture&&gesture.type==="pan"&&gesture.changed){saveHistory();const v=gesture.view;view={...v,cx:v.cx-(a[0].x-gesture.origin.x)*v.span/cssW,cy:v.cy+(a[0].y-gesture.origin.y)*v.span/cssW};}canvas.style.transform="";overlay.style.transform="";gesture={type:"pinch",view:{...view},distance:Math.max(1,Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)),mid:{x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2},changed:false};schedule(180);}
+ vp.addEventListener("pointerdown",e=>{if(e.button!==0)return;vp.setPointerCapture(e.pointerId);pointers.set(e.pointerId,point(e));if(pointers.size===1){gesture={type:"pan",origin:point(e),view:{...view},changed:false};vp.classList.add("dragging");}else if(pointers.size===2)initPinch();});
+ vp.addEventListener("pointermove",e=>{const p=point(e),c=coords(p.x,p.y);$("pointer-coord").textContent=`${fmt(c.x,8)} ${c.y<0?"−":"+"} ${fmt(Math.abs(c.y),8)}i`;if(!pointers.has(e.pointerId)||!gesture)return;pointers.set(e.pointerId,p);
+  if(gesture.type==="pinch"&&pointers.size===2){const a=[...pointers.values()],distance=Math.max(1,Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)),mid={x:(a[0].x+a[1].x)/2,y:(a[0].y+a[1].y)/2},span=gesture.view.span*gesture.distance/distance,anchor=coords(gesture.mid.x,gesture.mid.y,gesture.view),min=Math.max(EXPLORER_CONFIG.zoom.minSpan,Math.max(Math.abs(view.cx),Math.abs(view.cy))*EXPLORER_CONFIG.zoom.relativePrecisionFloor);if(span>=min&&span<=EXPLORER_CONFIG.zoom.maxSpan){if(!gesture.changed)saveHistory();gesture.changed=true;view={cx:anchor.x-(mid.x-cssW/2)*span/cssW,cy:anchor.y+(mid.y-cssH/2)*span/cssW,span};schedule(180);}return;}
+  if(gesture.type==="pan"&&pointers.size===1){const dx=p.x-gesture.origin.x,dy=p.y-gesture.origin.y;if(Math.abs(dx)+Math.abs(dy)>4)gesture.changed=true;if(gesture.changed){canvas.style.transform=`translate(${dx}px,${dy}px)`;overlay.style.transform=`translate(${dx}px,${dy}px)`;}}
+ });
+ function endPointer(e,cancelled=false){if(!pointers.has(e.pointerId))return;const p=point(e);pointers.delete(e.pointerId);if(!gesture)return;if(gesture.type==="pinch"){if(pointers.size===0){gesture=null;vp.classList.remove("dragging");schedule();}return;}
+  if(gesture.type==="pan"){canvas.style.transform="";overlay.style.transform="";vp.classList.remove("dragging");if(!cancelled&&gesture.changed){saveHistory();view={...gesture.view,cx:gesture.view.cx-(p.x-gesture.origin.x)*gesture.view.span/cssW,cy:gesture.view.cy+(p.y-gesture.origin.y)*gesture.view.span/cssW};schedule();}else if(!cancelled){if(e.shiftKey)zoom(2,p.x,p.y);else trace(coords(p.x,p.y));}gesture=null;}
+ }
+ vp.addEventListener("pointerup",e=>endPointer(e));vp.addEventListener("pointercancel",e=>endPointer(e,true));
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();clearTimeout(renderTimer);stop("Stopped · partial image retained");return;}if(["INPUT","SELECT","TEXTAREA"].includes(document.activeElement.tagName))return;if(e.key==="+"||e.key==="="){e.preventDefault();zoom(.5);}else if(e.key==="-"){e.preventDefault();zoom(2);}else if(e.key==="0")$("reset").click();else if(e.key.startsWith("Arrow")){e.preventDefault();saveHistory();const d=view.span*.16;if(e.key==="ArrowLeft")view.cx-=d;if(e.key==="ArrowRight")view.cx+=d;if(e.key==="ArrowUp")view.cy+=d;if(e.key==="ArrowDown")view.cy-=d;schedule();}});
+ $("save").onclick=()=>{if(busy){toast("Wait for the render to finish, or press Stop to save the partial image.");return;}if(!renderedSpec){toast("Render this view before exporting it.");return;}const spec=renderedSpec;const out=document.createElement("canvas");out.width=canvas.width;out.height=canvas.height+52;const c=out.getContext("2d");c.fillStyle="#0c1320";c.fillRect(0,0,out.width,out.height);c.drawImage(canvas,0,0);c.drawImage(overlay,0,0,canvas.width,canvas.height);c.fillStyle="#d4e0f2";c.font="12px system-ui,sans-serif";c.fillText(`Collatz ${spec.map} · center (${fmt(spec.cx,10)}, ${fmt(spec.cy,10)}) · width ${fmt(spec.span,8)}`,12,canvas.height+20);c.fillStyle="#9dafc7";c.font="10px system-ui,sans-serif";c.fillText(`${spec.iterations} iterations · excursion threshold ${spec.cutoff} · finite numerical classification`,12,canvas.height+39);out.toBlob(blob=>{if(!blob){toast("Image export was unavailable in this browser.");return;}const a=document.createElement("a"),url=URL.createObjectURL(blob);a.href=url;a.download=`collatz-${spec.map}-complex-plane.png`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});};
+ window.addEventListener("beforeunload",()=>{if(worker)worker.terminate();if(workerURL)URL.revokeObjectURL(workerURL);});
+ const initial=EXPLORER_CONFIG.rendering;
+ $("iterations").min=initial.minIterations;$("iterations").max=initial.maxIterations;$("iterations").value=initial.iterations;
+ for(const [id,value] of [["cutoff",initial.cutoff],["quality",initial.quality],["color-mode",initial.colorMode]]){const select=$(id);if(!Array.from(select.options).some(o=>o.value===String(value))){const option=document.createElement("option");option.value=String(value);option.textContent=String(value);select.append(option);}select.value=String(value);}
+ $("near-count").textContent=EXPLORER_CONFIG.numerics.nearSamples;$("near-tolerance").textContent=String(EXPLORER_CONFIG.numerics.nearTolerance);
+ loadHash();updateMap();updateReadout();new ResizeObserver(resize).observe(vp);
+})();
+</script>
+</body>
+</html>
